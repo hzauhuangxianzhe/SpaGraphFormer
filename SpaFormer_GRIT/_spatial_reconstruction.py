@@ -70,9 +70,14 @@ def spatial_reconstruction(
     else:
         sc.pp.pca(adata, n_comps=n_pcs, mask_var=None)
     
+
+
+
     ### 空间重构 ##
     coord = adata.obsm['spatial']
+    
     neigh = NearestNeighbors(n_neighbors=n_neighbors, metric='euclidean').fit(coord)
+    
     nbrs = neigh.kneighbors_graph(coord)
     
     dists = np.exp(2 - cosine_distances(adata.obsm['X_pca'])) - 1
